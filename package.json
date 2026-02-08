@@ -1,0 +1,44 @@
+{
+  "name": "silent-print-service",
+  "version": "1.0.0",
+  "description": "Lightweight Electron tray app that silently prints HTML via a localhost HTTP endpoint",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "clean": "rimraf dist",
+    "build": "rimraf dist && electron-builder --win portable && electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.silentprint.service",
+    "productName": "SilentPrint",
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SilentPrint"
+    },
+    "portable": {
+      "artifactName": "SilentPrint.exe"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "rimraf": "^6.1.2"
+  }
+}
